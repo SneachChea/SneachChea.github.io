@@ -139,12 +139,152 @@ button:focus-visible,
    -------------------------------------------------------------------------- */
 
 .home-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 210px;
   gap: 3rem;
   align-items: center;
   padding: 1.5rem 0 3rem;
   border-bottom: 1px solid var(--border);
+}
+
+.home-hero__text,
+.home-hero__avatar {
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative orbital graph behind the hero. Colours are exposed as custom
+   properties so the artwork follows a light or dark theme without redrawing
+   the SVG. The dark values stay legible on a light page too, which keeps the
+   current default theme safe. */
+:root {
+  --hero-visual-orbit: rgba(35, 94, 112, 0.16);
+  --hero-visual-edge: rgba(35, 94, 112, 0.13);
+  --hero-visual-node: rgba(35, 94, 112, 0.32);
+  --hero-visual-ring: rgba(35, 94, 112, 0.38);
+  --hero-visual-planet: rgba(35, 94, 112, 0.62);
+  --hero-visual-star: rgba(35, 94, 112, 0.22);
+}
+
+@mixin home-hero-dark-tokens {
+  --hero-visual-orbit: rgba(126, 190, 205, 0.24);
+  --hero-visual-edge: rgba(126, 190, 205, 0.2);
+  --hero-visual-node: rgba(126, 190, 205, 0.46);
+  --hero-visual-ring: rgba(126, 190, 205, 0.54);
+  --hero-visual-planet: rgba(160, 220, 232, 0.82);
+  --hero-visual-star: rgba(126, 190, 205, 0.3);
+}
+
+:root[data-theme="dark"] {
+  @include home-hero-dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include home-hero-dark-tokens;
+  }
+}
+
+.home-hero__visual {
+  position: absolute;
+  inset: -1.5rem 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-hero__visual-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero__orbit,
+.home-hero__edge,
+.home-hero__pulse {
+  vector-effect: non-scaling-stroke;
+}
+
+.home-hero__orbit {
+  stroke: var(--hero-visual-orbit);
+  stroke-width: 1;
+}
+
+.home-hero__orbit--dashed {
+  stroke-dasharray: 7 9;
+}
+
+.home-hero__orbit--dotted {
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+}
+
+.home-hero__edge {
+  stroke: var(--hero-visual-edge);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.home-hero__edge--signal {
+  stroke: var(--hero-visual-node);
+  stroke-dasharray: 2 16;
+  animation: home-hero-signal 26s linear infinite;
+}
+
+.home-hero__node {
+  fill: var(--hero-visual-node);
+}
+
+.home-hero__node--ring {
+  fill: none;
+  stroke: var(--hero-visual-ring);
+  stroke-width: 1.2;
+}
+
+.home-hero__pulse {
+  fill: none;
+  stroke: var(--hero-visual-ring);
+  stroke-width: 1;
+  opacity: 0.2;
+  animation: home-hero-pulse 8s ease-in-out infinite;
+}
+
+.home-hero__stars path {
+  stroke: var(--hero-visual-star);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.home-hero__planet {
+  fill: var(--hero-visual-planet);
+}
+
+.home-hero__planet-glow {
+  fill: var(--hero-visual-planet);
+  opacity: 0.12;
+}
+
+.home-hero__planets-static {
+  display: none;
+}
+
+@keyframes home-hero-signal {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+@keyframes home-hero-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.4;
+  }
 }
 
 .home-hero h1 {
@@ -737,6 +877,23 @@ button:focus-visible,
     padding-top: 1rem;
   }
 
+  .home-hero__visual {
+    inset: -1rem 0 auto;
+    height: 300px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 32%,
+      transparent 72%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 32%,
+      transparent 72%
+    );
+  }
+
   .home-hero__avatar {
     order: -1;
     justify-self: start;
@@ -795,5 +952,24 @@ button:focus-visible,
   .project-card:hover {
     transition: none;
     transform: none;
+  }
+
+  .home-hero__pulse,
+  .home-hero__edge--signal {
+    animation: none;
+  }
+
+  .home-hero__planets {
+    display: none;
+  }
+
+  .home-hero__planets-static {
+    display: inline;
+  }
+}
+
+@media print {
+  .home-hero__visual {
+    display: none;
   }
 }
