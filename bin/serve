@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise is required to manage Ruby for this project."
+  echo "Install it with: curl https://mise.run | sh"
+  echo "Then run: ./bin/setup"
+  exit 1
+fi
+
+if ! mise exec -- bundle _2.6.3_ check >/dev/null 2>&1; then
+  echo "Project dependencies are missing. Running setup..."
+  ./bin/setup
+fi
+
+exec mise exec -- bundle _2.6.3_ exec jekyll serve --livereload "$@"

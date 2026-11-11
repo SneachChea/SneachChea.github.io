@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise is required to manage Ruby for this project."
+  echo "Install it with: curl https://mise.run | sh"
+  echo "Then run: ./bin/setup"
+  exit 1
+fi
+
+echo "Installing Ruby 3.3 and project dependencies..."
+mise install
+mise exec -- gem install bundler -v 2.6.3 --no-document
+mise exec -- bundle _2.6.3_ install
+echo "Done. Start the site with: ./bin/serve"

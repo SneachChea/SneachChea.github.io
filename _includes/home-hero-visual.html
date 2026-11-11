@@ -1,0 +1,150 @@
+<div class="home-hero__visual" aria-hidden="true">
+  <svg
+    class="home-hero__visual-svg"
+    viewBox="0 0 1000 420"
+    preserveAspectRatio="xMaxYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="home-hero-fade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+        <stop offset="0.18" stop-color="#fff" stop-opacity="0.08"></stop>
+        <stop offset="0.45" stop-color="#fff" stop-opacity="0.55"></stop>
+        <stop offset="0.72" stop-color="#fff" stop-opacity="1"></stop>
+        <stop offset="1" stop-color="#fff" stop-opacity="1"></stop>
+      </linearGradient>
+      <mask
+        id="home-hero-fade-mask"
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="1000"
+        height="420"
+      >
+        <rect width="1000" height="420" fill="url(#home-hero-fade)"></rect>
+      </mask>
+    </defs>
+
+    <g mask="url(#home-hero-fade-mask)">
+      <!-- Orbits around the portrait -->
+      <g class="home-hero__orbits" fill="none">
+        <g transform="translate(915 205) rotate(-18)">
+          <path
+            id="home-hero-orbit-outer"
+            class="home-hero__orbit home-hero__orbit--dotted"
+            d="M330 0 A330 132 0 1 1 -330 0 A330 132 0 1 1 330 0"
+          ></path>
+        </g>
+        <g transform="translate(915 205) rotate(23)">
+          <path
+            id="home-hero-orbit-middle"
+            class="home-hero__orbit home-hero__orbit--dashed"
+            d="M245 0 A245 96 0 1 1 -245 0 A245 96 0 1 1 245 0"
+          ></path>
+        </g>
+        <g transform="translate(915 205) rotate(-7)">
+          <path
+            id="home-hero-orbit-inner"
+            class="home-hero__orbit"
+            d="M168 0 A168 66 0 1 1 -168 0 A168 66 0 1 1 168 0"
+          ></path>
+        </g>
+      </g>
+
+      <!-- A small graph, like a scientific sketch -->
+      <g class="home-hero__edges" fill="none">
+        <path class="home-hero__edge" d="M620 155 L700 90"></path>
+        <path class="home-hero__edge" d="M620 155 L585 255"></path>
+        <path class="home-hero__edge" d="M620 155 L745 155"></path>
+        <path class="home-hero__edge" d="M700 90 L860 120"></path>
+        <path class="home-hero__edge" d="M700 90 L930 70"></path>
+        <path class="home-hero__edge" d="M745 155 L755 235"></path>
+        <path class="home-hero__edge" d="M585 255 L665 300"></path>
+        <path class="home-hero__edge" d="M665 300 L755 235"></path>
+        <path class="home-hero__edge" d="M755 235 L820 330"></path>
+        <path class="home-hero__edge" d="M585 255 L620 350"></path>
+        <path class="home-hero__edge" d="M620 350 L780 370"></path>
+        <path class="home-hero__edge" d="M780 370 L820 330"></path>
+        <path class="home-hero__edge" d="M820 330 L930 285"></path>
+        <path class="home-hero__edge" d="M860 120 L930 285"></path>
+        <path class="home-hero__edge home-hero__edge--signal" d="M745 155 L860 120"></path>
+      </g>
+
+      <g class="home-hero__nodes">
+        <circle class="home-hero__node home-hero__node--ring" cx="620" cy="155" r="5"></circle>
+        <circle class="home-hero__node" cx="585" cy="255" r="2.8"></circle>
+        <circle class="home-hero__node" cx="665" cy="300" r="2.4"></circle>
+        <circle class="home-hero__node home-hero__node--ring" cx="700" cy="90" r="4.4"></circle>
+        <circle class="home-hero__node" cx="745" cy="155" r="3"></circle>
+        <circle class="home-hero__node" cx="755" cy="235" r="3.2"></circle>
+        <circle class="home-hero__node home-hero__node--ring" cx="820" cy="330" r="6"></circle>
+        <circle class="home-hero__node" cx="860" cy="120" r="2.6"></circle>
+        <circle class="home-hero__node" cx="930" cy="70" r="2.2"></circle>
+        <circle class="home-hero__node" cx="930" cy="285" r="3"></circle>
+        <circle class="home-hero__node" cx="620" cy="350" r="2.2"></circle>
+        <circle class="home-hero__node" cx="780" cy="370" r="2.4"></circle>
+        <circle class="home-hero__pulse" cx="820" cy="330" r="11"></circle>
+      </g>
+
+      <!-- Tiny crosses, like marks on an old star chart -->
+      <g class="home-hero__stars" fill="none">
+        <path d="M470 300 h6 M473 297 v6"></path>
+        <path d="M520 55 h6 M523 52 v6"></path>
+        <path d="M680 390 h6 M683 387 v6"></path>
+        <path d="M960 200 h6 M963 197 v6"></path>
+        <path d="M760 35 h6 M763 32 v6"></path>
+      </g>
+
+      <!-- Planets travelling along the orbits (SMIL keeps the dots round) -->
+      <g class="home-hero__planets">
+        <g transform="translate(915 205) rotate(-18)">
+          <g class="home-hero__planet-group">
+            <circle class="home-hero__planet-glow" r="10"></circle>
+            <circle class="home-hero__planet" r="3"></circle>
+            <animateMotion dur="150s" repeatCount="indefinite" begin="-35s">
+              <mpath href="#home-hero-orbit-outer" xlink:href="#home-hero-orbit-outer"></mpath>
+            </animateMotion>
+          </g>
+        </g>
+
+        <g transform="translate(915 205) rotate(23)">
+          <g class="home-hero__planet-group">
+            <circle class="home-hero__planet-glow" r="9"></circle>
+            <circle class="home-hero__planet" r="2.6"></circle>
+            <animateMotion dur="105s" repeatCount="indefinite" begin="-80s">
+              <mpath href="#home-hero-orbit-middle" xlink:href="#home-hero-orbit-middle"></mpath>
+            </animateMotion>
+          </g>
+        </g>
+
+        <g transform="translate(915 205) rotate(-7)">
+          <g class="home-hero__planet-group">
+            <circle class="home-hero__planet-glow" r="8"></circle>
+            <circle class="home-hero__planet" r="2.2"></circle>
+            <animateMotion dur="70s" repeatCount="indefinite" begin="-12s">
+              <mpath href="#home-hero-orbit-inner" xlink:href="#home-hero-orbit-inner"></mpath>
+            </animateMotion>
+          </g>
+        </g>
+      </g>
+
+      <!-- Fixed dots used when the reader prefers reduced motion -->
+      <g class="home-hero__planets-static">
+        <g transform="translate(793.4 364.7)">
+          <circle class="home-hero__planet-glow" r="10"></circle>
+          <circle class="home-hero__planet" r="3"></circle>
+        </g>
+        <g transform="translate(738.4 77.9)">
+          <circle class="home-hero__planet-glow" r="9"></circle>
+          <circle class="home-hero__planet" r="2.6"></circle>
+        </g>
+        <g transform="translate(792.5 262.8)">
+          <circle class="home-hero__planet-glow" r="8"></circle>
+          <circle class="home-hero__planet" r="2.2"></circle>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>

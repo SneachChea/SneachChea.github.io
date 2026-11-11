@@ -2,6 +2,11 @@
 layout: single
 title:  "GraKelX and some thoughts about open source at the edge of AI"
 date:   2026-07-03
+permalink: /grakelx-and-some-thoughts-about-open-source/
+description: "Why I forked GraKeL, how GraKelX is maintained with AI assistance, and what that means for open source."
+categories:
+  - open-source
+  - machine-learning
 ---
 
 # It all starts with GraKeL

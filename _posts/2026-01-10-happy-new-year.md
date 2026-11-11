@@ -2,6 +2,11 @@
 layout: single
 title:  "2026 New Year's resolutions"
 date:   2026-01-10
+permalink: /happy-new-year/
+description: "My 2026 resolutions: writing more, leaving GAFAM services, and taking back control of my digital life."
+categories:
+  - personal
+  - privacy
 ---
 
 # New year, new me 

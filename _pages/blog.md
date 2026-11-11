@@ -1,35 +1,25 @@
 ---
-layout: single
+layout: splash
 title: Blog
 permalink: /blog/
+description: "Notes on machine learning, physics, open source, and the things I get curious about."
 ---
 
-Welcome to my blog! Here, I share my thoughts, experiences, and discoveries on various topics. Feel free to explore the articles below.
+<div class="page-header content-narrow">
+  <h1 class="page__title">{{ page.title }}</h1>
+  <p class="page__lead">
+    Notes on machine learning, physics, open source, and the things I get
+    curious about.
+  </p>
+  <p class="blog-subscribe">
+    <a href="{{ '/feed.xml' | relative_url }}">
+      <i class="fas fa-rss" aria-hidden="true"></i> Subscribe via RSS
+    </a>
+  </p>
+</div>
 
-
-<style>
-.blog-list {
-  list-style: none;
-  padding: 0;
-}
-.blog-list li {
-  margin-bottom: 2em;
-  text-align: center;
-}
-.blog-list img {
-  display: block;
-  margin: 0 auto 0.5em auto;
-}
-</style>
-<ul class="blog-list">
-{% for post in site.posts %}
-<li>
-  {% if post.teaser %}
-    <img src="{{ post.teaser }}" alt="Thumbnail for {{ post.title }}" style="width:80px;height:auto;">
-  {% endif %}
-  <a href="{{ post.url | relative_url }}">{{ post.title }}</a> — {{ post.date | date: "%Y-%m-%d" }}
-  <p>{{ post.excerpt }}</p>
-  <hr style="margin:2em auto;width:60%;border:0;border-top:1.5px solid #ccc;">
-</li>
-{% endfor %}
-</ul>
+<div class="post-list content-narrow">
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>

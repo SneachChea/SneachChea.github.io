@@ -1,25 +1,17 @@
 ---
 permalink: /404.html
-layout: single
+layout: splash
+title: Page not found
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
+<div class="error-page">
+  <p class="error-page__code" aria-hidden="true">404</p>
+  <h1>Page not found</h1>
+  <p>
+    The page you were looking for doesn't exist — or it may have moved.
+  </p>
+  <div class="error-page__actions">
+    <a class="btn btn--primary" href="{{ '/' | relative_url }}">Back home</a>
+    <a class="btn btn--inverse" href="{{ '/blog/' | relative_url }}">Browse the blog</a>
+  </div>
 </div>

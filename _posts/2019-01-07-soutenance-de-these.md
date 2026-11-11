@@ -2,7 +2,12 @@
 layout: single
 title:  "Soutenance de thèse [FRENCH]"
 date:   2019-01-03 09:20:54 -0500
-categories: studies
+permalink: /studies/soutenance-de-these/
+description: "Retour sur ma soutenance de thèse à l'université de Sherbrooke, entre semi-métaux de Weyl et théorie du champ moyen dynamique."
+categories:
+  - studies
+  - physics
+locale: fr
 ---
 
 _Since my thesis and my thesis defense are in french, this post is also in french. In advance, sorry..._
@@ -21,4 +26,12 @@ Pour mener à bien ma recherche, je me suis appuyé sur les programmes de Reza N
 
 La vidéo ci-dessous est la soutenance publique. Je me suis inspiré du cours de [Jean Dalibard au college de France](https://www.college-de-france.fr/site/jean-dalibard/course-2017-2018.htm) pour l'introduction à la topologie. Le manuscript de ma thèse est disponible sur le site de l'université de Sherbrooke [ici](https://usherbrooke.scholaris.ca/items/a493795a-525a-453f-9c04-a1116e0ef572).
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Dbc1Ik99FK4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<div class="video-embed">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/Dbc1Ik99FK4"
+    title="Soutenance publique de thèse de Shaheen Acheche"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>

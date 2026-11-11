@@ -1,0 +1,36 @@
+# Projects shown on the home page and the Projects page.
+# Add a new entry here; no HTML editing required.
+- name: GraKelX
+  description: >-
+    A maintained fork of GraKeL, the scikit-learn compatible graph kernel
+    library, with modern Python support and new integrations.
+  image: /imgs/projects/logo_grakelx.png
+  image_alt: GraKelX logo made of coloured graph nodes and edges
+  image_fit: contain
+  tags:
+    - Python
+    - Graph kernels
+    - Machine learning
+  links:
+    - label: GitHub
+      url: https://github.com/SneachChea/GraKelX
+      icon: fab fa-fw fa-github
+    - label: The story
+      url: /grakelx-and-some-thoughts-about-open-source/
+      icon: fas fa-fw fa-pen-nib
+  featured: true
+
+- name: Footix
+  description: >-
+    An intelligent companion for football analysis and prediction.
+  image: /imgs/projects/logo_footix.jpg
+  image_alt: Footix, a robotic rooster holding a football
+  image_fit: cover
+  tags:
+    - Python
+    - Machine learning
+  links:
+    - label: GitHub
+      url: https://github.com/SneachChea/footix
+      icon: fab fa-fw fa-github
+  featured: true

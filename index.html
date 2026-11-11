@@ -1,3 +1,83 @@
 ---
-layout: home
+layout: splash
+permalink: /
+description: "Shaheen Acheche is an engineer and physicist working on quantum graph machine learning. Notes on AI, physics, open source, and personal projects."
 ---
+
+<section class="home-hero">
+  <div class="home-hero__text">
+    <p class="home-hero__eyebrow">Engineer · Physicist · Team lead</p>
+    <h1>Hi, I'm Shaheen.</h1>
+    <p class="home-hero__lead">
+      I lead the Quantum Graph Machine Learning team at
+      <a href="https://www.pasqal.com/">Pasqal</a>, where my work sits at the
+      intersection of graph theory, machine learning, and quantum computing.
+    </p>
+    <p class="home-hero__note">
+      I write about what I learn, build, and occasionally unlearn — from
+      open-source software to physics, with the occasional card game in between.
+    </p>
+    <div class="home-hero__actions">
+      <a class="btn btn--primary" href="{{ '/about/' | relative_url }}">More about me</a>
+      <a class="home-hero__link" href="{{ '/blog/' | relative_url }}">
+        Read the blog <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <img
+    class="home-hero__avatar"
+    src="{{ '/imgs/profile-square.jpg' | relative_url }}"
+    alt="Portrait of Shaheen Acheche"
+    width="600"
+    height="600"
+    fetchpriority="high"
+  >
+</section>
+
+<section class="home-section" aria-labelledby="projects-heading">
+  <div class="home-section__header">
+    <h2 id="projects-heading" class="home-section__title">Selected projects</h2>
+    <a class="home-section__more" href="{{ '/projects/' | relative_url }}">
+      All projects <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="project-grid">
+    {% for project in site.data.projects %}
+      {% if project.featured %}
+        {% include project-card.html project=project %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section home-section--narrow" aria-labelledby="writing-heading">
+  <div class="home-section__header">
+    <h2 id="writing-heading" class="home-section__title">Latest writing</h2>
+    <a class="home-section__more" href="{{ '/blog/' | relative_url }}">
+      All articles <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <ul class="writing-list">
+    {% for post in site.posts limit: 3 %}
+      <li class="writing-list__item">
+        <time class="writing-list__date" datetime="{{ post.date | date_to_xmlschema }}">
+          {{ post.date | date: "%b %-d, %Y" }}
+        </time>
+        <div class="writing-list__body">
+          <h3 class="writing-list__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            {% if post.locale and post.locale != site.locale %}
+              <span class="post-card__lang">{{ post.locale | upcase }}</span>
+            {% endif %}
+          </h3>
+          <p class="writing-list__excerpt">
+            {{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}
+          </p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

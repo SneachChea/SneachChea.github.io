@@ -11,18 +11,18 @@
 # https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/#installing-the-theme
 
 #theme                  : "minimal-mistakes-jekyll"
-remote_theme           : "mmistakes/minimal-mistakes"
+remote_theme           : "mmistakes/minimal-mistakes@4.28.0"
 minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 
 # Site Settings
 locale                   : "en-US"
 rtl                      : # true, false (default) # turns direction of the page into right to left for RTL languages
-title                    : "Shaheen Acheche website"
+title                    : "Shaheen Acheche"
 title_separator          : "-"
-subtitle                 : # site tagline that appears below site title in masthead
+subtitle                 : "Machine learning, physics & open source"
 name                     : "Shaheen Acheche"
-description              : "My personal website."
-url                      : "https://sneachchea.github.io"# the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+description              : "Shaheen Acheche is an engineer and physicist working on quantum graph machine learning. Notes on AI, physics, open source, and personal projects."
+url                      : "https://sneachchea.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
@@ -30,7 +30,7 @@ logo                     : # path of logo image to display in the masthead, e.g.
 masthead_title           : # overrides the website title displayed in the masthead, use " " for no title
 breadcrumbs              : # true, false (default)
 words_per_minute         : 200
-enable_copy_code_button  : # true, false (default)
+enable_copy_code_button  : true
 copyright                : # "copyright" name, defaults to site.title
 copyright_url            : # "copyright" URL, defaults to site.url
 comments:
@@ -95,7 +95,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : # Open Graph/Twitter default site image
+og_image                 : "/imgs/og-default.jpg" # Open Graph/Twitter default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -114,8 +114,8 @@ analytics:
 # Site Author
 author:
   name             : "Shaheen Acheche"
-  avatar           : "/imgs/profile.jpg"
-  bio              : "I love creating stuff."
+  avatar           : "/imgs/profile-square.jpg"
+  bio              : "Engineer and physicist working on quantum graph machine learning. I write about AI, physics, and open source."
   location         : "Somewhere in the RER B"
   email            : "shaheen.acheche@gmail.com"
   links:
@@ -217,8 +217,8 @@ timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Pagination with jekyll-paginate
-paginate: 5 # amount of posts to show
-paginate_path: /page:num/
+# The blog page lists all posts for now. When the archive grows, add a proper
+# paginated archive rather than paginating the custom home page.
 
 # Pagination with jekyll-paginate-v2
 # See https://github.com/sverrirs/jekyll-paginate-v2/blob/master/README-GENERATOR.md#site-configuration
@@ -305,6 +305,7 @@ defaults:
       type: posts
     values:
       layout: single
+      classes: wide
       author_profile: true
       read_time: true
       comments: # true

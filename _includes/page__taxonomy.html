@@ -1,0 +1,16 @@
+{% comment %}Display categories as non-linked labels until real category archives exist.{% endcomment %}
+{% if page.categories and page.categories.size > 0 %}
+  <p class="page__taxonomy">
+    <strong>
+      <i class="fas fa-fw fa-folder-open" aria-hidden="true"></i>
+      Categories:
+    </strong>
+    <span itemprop="keywords">
+      {% for category in page.categories %}
+        <span class="page__taxonomy-item p-category">
+          {{ category | replace: "-", " " | capitalize }}
+        </span>
+      {% endfor %}
+    </span>
+  </p>
+{% endif %}
