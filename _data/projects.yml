@@ -4,6 +4,9 @@
   description: >-
     A maintained fork of GraKeL, the scikit-learn compatible graph kernel
     library, with modern Python support and new integrations.
+  description_fr: >-
+    Un fork maintenu de GraKeL, la bibliothèque de graph kernels compatible
+    scikit-learn, avec un support Python moderne et de nouvelles intégrations.
   image: /imgs/projects/logo_grakelx.png
   image_alt: GraKelX logo made of coloured graph nodes and edges
   image_fit: contain
@@ -16,6 +19,7 @@
       url: https://github.com/SneachChea/GraKelX
       icon: fab fa-fw fa-github
     - label: The story
+      label_fr: L'histoire
       url: /grakelx-and-some-thoughts-about-open-source/
       icon: fas fa-fw fa-pen-nib
   featured: true
@@ -23,6 +27,8 @@
 - name: Footix
   description: >-
     An intelligent companion for football analysis and prediction.
+  description_fr: >-
+    Un compagnon intelligent pour l'analyse et la prédiction du football.
   image: /imgs/projects/logo_footix.jpg
   image_alt: Footix, a robotic rooster holding a football
   image_fit: cover

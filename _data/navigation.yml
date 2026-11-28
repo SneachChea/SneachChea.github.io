@@ -1,7 +1,12 @@
 main:
   - title: "About"
+    title_fr: "À propos"
     url: /about/
+    url_fr: /fr/about/
   - title: "Projects"
+    title_fr: "Projets"
     url: /projects/
+    url_fr: /fr/projects/
   - title: "Blog"
     url: /blog/
+    url_fr: /fr/blog/
