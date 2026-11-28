@@ -43,17 +43,13 @@
         </button>
         <ul class="hidden-links hidden"></ul>
       </nav>
-      {% comment %} Outside greedy-nav: its JS measures the nav's own width budget, extra controls inside it clipped nav links on narrow screens without overflow. {% endcomment %}
+      {% comment %} Outside greedy-nav: its JS measures the nav's own width budget, extra controls inside it clipped nav links on narrow screens without overflow. The box shows the language it switches to. {% endcomment %}
       {% if page.alt %}
-      <ul class="lang-switch">
         {% if page.lang == 'fr' %}
-          <li><a href="{{ page.alt | relative_url }}" aria-label="English">EN</a></li>
-          <li aria-current="true">FR</li>
+        <a class="lang-switch" href="{{ page.alt | relative_url }}" aria-label="English">EN</a>
         {% else %}
-          <li aria-current="true">EN</li>
-          <li><a href="{{ page.alt | relative_url }}" aria-label="Français">FR</a></li>
+        <a class="lang-switch" href="{{ page.alt | relative_url }}" aria-label="Français">FR</a>
         {% endif %}
-      </ul>
       {% endif %}
       <button class="theme-toggle" type="button" aria-pressed="false"
               aria-label="{{ t.theme_toggle | default: 'Toggle dark mode' }}">
