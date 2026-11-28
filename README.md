@@ -54,7 +54,9 @@ mise exec -- bundle _2.6.3_ exec jekyll serve --livereload
 ## Structure
 
 - `_posts/` — articles, written in Markdown
-- `_pages/` — About, Projects, and Blog pages
+- `_pages/` — About, Projects, and Blog pages (French mirrors under `/fr/…`)
+- `_data/i18n.yml` — English/French UI strings used by the shared includes
 - `_data/projects.yml` — project cards used on the home and Projects pages
 - `_includes/` — card components and small theme overrides
 - `assets/css/main.scss` — typography and layout overrides
+- `bin/check.sh` — builds the site and asserts the dark theme and FR pages
