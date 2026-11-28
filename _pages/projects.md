@@ -2,6 +2,8 @@
 layout: splash
 title: Projects
 permalink: /projects/
+lang: en
+alt: /fr/projects/
 description: "Open-source projects and experiments by Shaheen Acheche, including GraKelX and Footix."
 ---
 

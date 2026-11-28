@@ -1,0 +1,89 @@
+---
+layout: splash
+permalink: /fr/
+lang: fr
+alt: /
+description: "Shaheen Acheche est ingénieur et physicien et dirige l'équipe Quantum Graph Machine Learning chez Pasqal. Notes sur l'IA, la physique, l'open source et des projets personnels."
+---
+
+{% assign t = site.data.i18n[page.lang] %}
+<section class="home-hero">
+  {% include home-hero-visual.html %}
+
+  <div class="home-hero__text">
+    <p class="home-hero__eyebrow">Ingénieur · Physicien · Responsable d'équipe</p>
+    <h1>Salut, moi c'est Shaheen.</h1>
+    <p class="home-hero__lead">
+      Je dirige l'équipe Quantum Graph Machine Learning chez
+      <a href="https://www.pasqal.com/">Pasqal</a>, où mon travail se situe à
+      l'intersection de la théorie des graphes, du machine learning et du
+      calcul quantique.
+    </p>
+    <p class="home-hero__note">
+      J'écris sur ce que j'apprends, construis et désapprends parfois — de
+      l'open source à la physique, avec un jeu de cartes en guise d'intermède.
+    </p>
+    <div class="home-hero__actions">
+      <a class="btn btn--primary" href="{{ '/fr/about/' | relative_url }}">{{ t.more_about_me }}</a>
+      <a class="home-hero__link" href="{{ '/fr/blog/' | relative_url }}">
+        {{ t.read_the_blog }} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <img
+    class="home-hero__avatar"
+    src="{{ '/imgs/profile-square.jpg' | relative_url }}"
+    alt="Portrait de Shaheen Acheche"
+    width="600"
+    height="600"
+    fetchpriority="high"
+  >
+</section>
+
+<section class="home-section" aria-labelledby="projects-heading">
+  <div class="home-section__header">
+    <h2 id="projects-heading" class="home-section__title">{{ t.selected_projects }}</h2>
+    <a class="home-section__more" href="{{ '/fr/projects/' | relative_url }}">
+      {{ t.all_projects }} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="project-grid">
+    {% for project in site.data.projects %}
+      {% if project.featured %}
+        {% include project-card.html project=project %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section home-section--narrow" aria-labelledby="writing-heading">
+  <div class="home-section__header">
+    <h2 id="writing-heading" class="home-section__title">{{ t.latest_writing }}</h2>
+    <a class="home-section__more" href="{{ '/fr/blog/' | relative_url }}">
+      {{ t.all_articles }} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <ul class="writing-list">
+    {% for post in site.posts limit: 3 %}
+      <li class="writing-list__item">
+        <time class="writing-list__date" datetime="{{ post.date | date_to_xmlschema }}">
+          {% include localized-date.html date=post.date lang=page.lang %}
+        </time>
+        <div class="writing-list__body">
+          <h3 class="writing-list__title">
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            {% if post.locale and post.locale != site.locale %}
+              <span class="post-card__lang">{{ post.locale | upcase }}</span>
+            {% endif %}
+          </h3>
+          <p class="writing-list__excerpt">
+            {{ post.description | default: post.excerpt | strip_html | truncatewords: 30 }}
+          </p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

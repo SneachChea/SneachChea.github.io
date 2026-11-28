@@ -6,12 +6,16 @@ title: Page not found
 
 <div class="error-page">
   <p class="error-page__code" aria-hidden="true">404</p>
-  <h1>Page not found</h1>
+  <h1>Page not found · Page introuvable</h1>
   <p>
     The page you were looking for doesn't exist — or it may have moved.
+    <br>
+    La page que vous cherchez n'existe pas — ou elle a été déplacée.
   </p>
   <div class="error-page__actions">
     <a class="btn btn--primary" href="{{ '/' | relative_url }}">Back home</a>
+    <a class="btn btn--primary" href="{{ '/fr/' | relative_url }}">Retour à l'accueil</a>
     <a class="btn btn--inverse" href="{{ '/blog/' | relative_url }}">Browse the blog</a>
+    <a class="btn btn--inverse" href="{{ '/fr/blog/' | relative_url }}">Parcourir le blog</a>
   </div>
 </div>

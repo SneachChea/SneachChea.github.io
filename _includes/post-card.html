@@ -1,4 +1,6 @@
 {% assign post = include.post %}
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
 <article class="post-card{% if post.teaser %} post-card--with-image{% endif %}">
   {% if post.teaser %}
     <a class="post-card__media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
@@ -8,13 +10,13 @@
 
   <div class="post-card__body">
     <p class="post-card__meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{% include localized-date.html date=post.date lang=page.lang %}</time>
       <span aria-hidden="true">·</span>
       <span>
         {%- assign words = post.content | strip_html | number_of_words -%}
         {%- assign minutes = words | divided_by: 200 -%}
         {%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
-        {{ minutes }} min read
+        {{ minutes }} {{ t.read_time_suffix }}
       </span>
       {% if post.locale and post.locale != site.locale %}
         <span class="post-card__lang">{{ post.locale | upcase }}</span>
@@ -32,7 +34,7 @@
     </p>
 
     {% if post.categories and post.categories.size > 0 %}
-      <ul class="post-card__categories" aria-label="Categories">
+      <ul class="post-card__categories" aria-label="{{ t.categories_label }}">
         {% for category in post.categories %}
           <li>{{ category | replace: "-", " " | capitalize }}</li>
         {% endfor %}

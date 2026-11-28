@@ -1,9 +1,13 @@
 ---
 layout: splash
 permalink: /
+lang: en
+alt: /fr/
 description: "Shaheen Acheche is an engineer and physicist working on quantum graph machine learning. Notes on AI, physics, open source, and personal projects."
 ---
 
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
 <section class="home-hero">
   {% include home-hero-visual.html %}
 
@@ -20,9 +24,9 @@ description: "Shaheen Acheche is an engineer and physicist working on quantum gr
       open-source software to physics, with the occasional card game in between.
     </p>
     <div class="home-hero__actions">
-      <a class="btn btn--primary" href="{{ '/about/' | relative_url }}">More about me</a>
+      <a class="btn btn--primary" href="{{ '/about/' | relative_url }}">{{ t.more_about_me }}</a>
       <a class="home-hero__link" href="{{ '/blog/' | relative_url }}">
-        Read the blog <span aria-hidden="true">→</span>
+        {{ t.read_the_blog }} <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>
@@ -39,9 +43,9 @@ description: "Shaheen Acheche is an engineer and physicist working on quantum gr
 
 <section class="home-section" aria-labelledby="projects-heading">
   <div class="home-section__header">
-    <h2 id="projects-heading" class="home-section__title">Selected projects</h2>
+    <h2 id="projects-heading" class="home-section__title">{{ t.selected_projects }}</h2>
     <a class="home-section__more" href="{{ '/projects/' | relative_url }}">
-      All projects <span aria-hidden="true">→</span>
+      {{ t.all_projects }} <span aria-hidden="true">→</span>
     </a>
   </div>
 
@@ -56,9 +60,9 @@ description: "Shaheen Acheche is an engineer and physicist working on quantum gr
 
 <section class="home-section home-section--narrow" aria-labelledby="writing-heading">
   <div class="home-section__header">
-    <h2 id="writing-heading" class="home-section__title">Latest writing</h2>
+    <h2 id="writing-heading" class="home-section__title">{{ t.latest_writing }}</h2>
     <a class="home-section__more" href="{{ '/blog/' | relative_url }}">
-      All articles <span aria-hidden="true">→</span>
+      {{ t.all_articles }} <span aria-hidden="true">→</span>
     </a>
   </div>
 
@@ -66,7 +70,7 @@ description: "Shaheen Acheche is an engineer and physicist working on quantum gr
     {% for post in site.posts limit: 3 %}
       <li class="writing-list__item">
         <time class="writing-list__date" datetime="{{ post.date | date_to_xmlschema }}">
-          {{ post.date | date: "%b %-d, %Y" }}
+          {% include localized-date.html date=post.date lang=page.lang %}
         </time>
         <div class="writing-list__body">
           <h3 class="writing-list__title">

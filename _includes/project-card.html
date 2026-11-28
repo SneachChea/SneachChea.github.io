@@ -1,4 +1,10 @@
 {% assign project = include.project %}
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign description = project.description %}
+{% if page.lang == 'fr' and project.description_fr %}
+  {% assign description = project.description_fr %}
+{% endif %}
 <article class="project-card">
   {% if project.image %}
     <div class="project-card__media project-card__media--{{ project.image_fit | default: 'cover' }}">
@@ -17,10 +23,10 @@
     {% else %}
       <h3 class="project-card__title">{{ project.name }}</h3>
     {% endif %}
-    <p class="project-card__description">{{ project.description }}</p>
+    <p class="project-card__description">{{ description }}</p>
 
     {% if project.tags %}
-      <ul class="project-card__tags" aria-label="Technologies used">
+      <ul class="project-card__tags" aria-label="{{ t.technologies_label }}">
         {% for tag in project.tags %}
           <li class="project-card__tag">{{ tag }}</li>
         {% endfor %}
@@ -35,9 +41,13 @@
           {% else %}
             {% assign link_url = link.url | relative_url %}
           {% endif %}
+          {% assign label = link.label %}
+          {% if page.lang == 'fr' and link.label_fr %}
+            {% assign label = link.label_fr %}
+          {% endif %}
           <a href="{{ link_url }}">
             {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
-            {{ link.label }}
+            {{ label }}
           </a>
         {% endfor %}
       </div>

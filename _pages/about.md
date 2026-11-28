@@ -2,6 +2,8 @@
 layout: splash
 title: About Me
 permalink: /about/
+lang: en
+alt: /fr/about/
 description: "Shaheen Acheche is an engineer and physicist, and the lead of the Quantum Graph Machine Learning team at Pasqal."
 ---
 
