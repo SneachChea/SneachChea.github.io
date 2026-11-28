@@ -222,6 +222,7 @@ button:focus-visible,
   .author__urls { background-color: var(--bg); border-color: var(--border); }
   .pagination--pager { color: var(--text); background-color: var(--card); border-color: var(--border); }
   .masthead { border-bottom-color: var(--border); }
+  .lang-switch li[aria-current="true"] { color: #1b1f26; }
   .greedy-nav { background: var(--bg); }
   .page__footer { background-color: var(--surface); color: var(--text-muted); }
   code { background-color: var(--chip); }
@@ -256,42 +257,83 @@ button:focus-visible,
   min-width: 0;
 }
 
+/* Masthead controls: twin pill chips, same language as the site's tags and
+   lang badges (mono type, hairline border, accent fill for the active state). */
+
 .masthead__menu .theme-toggle {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.5rem;
-  color: inherit;
+  justify-content: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  color: var(--text-muted);
   background: transparent;
-  border: 0;
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   cursor: pointer;
 }
 
 .masthead__menu .theme-toggle:hover {
+  color: var(--accent);
   background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.masthead__menu .theme-toggle .theme-toggle__icon {
+  display: block;
 }
 
 .masthead__menu .lang-switch {
   display: flex;
-  gap: 0.35rem;
+  align-items: center;
+  flex: none;
+  height: 1.9rem;
+  gap: 0.15rem;
   margin: 0;
-  padding: 0;
+  padding: 0.2rem;
   list-style: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
     "Roboto Mono", "Courier New", monospace;
-  font-size: 0.75rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.masthead__menu .lang-switch li,
+.masthead__menu .lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  height: 1.3rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
 }
 
 .masthead__menu .lang-switch li[aria-current="true"] {
-  color: var(--text-muted);
+  color: #fff;
+  background: var(--accent);
 }
 
-.theme-toggle .fa-sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .fa-sun { display: inline-block; }
-:root[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+.masthead__menu .lang-switch a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.masthead__menu .lang-switch a:hover {
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.theme-toggle__icon--sun { display: none; }
+:root[data-theme="dark"] .theme-toggle__icon--sun { display: block; }
+:root[data-theme="dark"] .theme-toggle__icon--moon { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .fa-sun { display: inline-block; }
-  :root:not([data-theme="light"]) .theme-toggle .fa-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle__icon--sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle__icon--moon { display: none; }
 }
 
 .home-hero__visual {
