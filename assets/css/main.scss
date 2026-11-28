@@ -237,6 +237,48 @@ button:focus-visible,
   }
 }
 
+/* --------------------------------------------------------------------------
+   Masthead extras: theme toggle and language switch
+   -------------------------------------------------------------------------- */
+
+.greedy-nav .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.greedy-nav .theme-toggle:hover {
+  background: var(--surface);
+}
+
+.greedy-nav .lang-switch {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0 0.75rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    "Roboto Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+}
+
+.greedy-nav .lang-switch li[aria-current="true"] {
+  color: var(--text-muted);
+}
+
+.theme-toggle .fa-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .fa-sun { display: inline-block; }
+:root[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .fa-sun { display: inline-block; }
+  :root:not([data-theme="light"]) .theme-toggle .fa-moon { display: none; }
+}
+
 .home-hero__visual {
   position: absolute;
   inset: -1.5rem 0;

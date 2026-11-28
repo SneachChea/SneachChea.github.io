@@ -1,0 +1,82 @@
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign locale = page.lang | default: page.locale | default: site.locale %}
+{% capture logo_path %}{{ site.logo }}{% endcapture %}
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        {% unless logo_path == empty %}
+          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
+        {% endunless %}
+        <a class="site-title" href="{{ '/' | relative_url }}">
+          {{ site.masthead_title | default: site.title | escape_once | strip }}
+          {% if site.subtitle %}<span class="site-subtitle">{{ t.subtitle | default: site.subtitle | escape_once | strip }}</span>{% endif %}
+        </a>
+        <ul class="visible-links">
+          {%- for link in site.data.navigation.main -%}
+            {% assign nav_url = link.url %}
+            {% assign nav_title = link.title %}
+            {% if lang == 'fr' %}
+              {% if link.url_fr %}{% assign nav_url = link.url_fr %}{% endif %}
+              {% if link.title_fr %}{% assign nav_title = link.title_fr %}{% endif %}
+            {% endif %}
+            <li class="masthead__menu-item">
+              <a
+                href="{{ nav_url | relative_url }}"
+                {% if link.description %} title="{{ link.description }}"{% endif %}
+                {% if link.target %} target="{{ link.target }}"{% endif %}
+              >{{ nav_title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% if page.alt %}
+        <ul class="lang-switch">
+          {% if page.lang == 'fr' %}
+            <li><a href="{{ page.alt | relative_url }}" aria-label="English">EN</a></li>
+            <li aria-current="true">FR</li>
+          {% else %}
+            <li aria-current="true">EN</li>
+            <li><a href="{{ page.alt | relative_url }}" aria-label="Français">FR</a></li>
+          {% endif %}
+        </ul>
+        {% endif %}
+        <button class="theme-toggle" type="button" aria-pressed="false"
+                aria-label="{{ t.theme_toggle | default: 'Toggle dark mode' }}">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
+        {% if site.search == true %}
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
+          <i class="fas fa-search"></i>
+        </button>
+        {% endif %}
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">{{ site.data.ui-text[locale].menu_label | default: "Toggle menu" }}</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var b=document.querySelector('.theme-toggle');
+  if(!b){return;}
+  function dark(){
+    var h=document.documentElement;
+    return h.dataset.theme==='dark'||(!h.dataset.theme&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function sync(){b.setAttribute('aria-pressed',dark()?'true':'false');}
+  b.addEventListener('click',function(){
+    var t=dark()?'light':'dark';
+    document.documentElement.dataset.theme=t;
+    try{localStorage.setItem('theme',t);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
