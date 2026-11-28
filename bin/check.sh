@@ -30,6 +30,18 @@ grep -q 'Page introuvable' "$site/404.html" || fail "404 bilingue"
 grep -q 'Aller au contenu' "$site/fr/index.html" || fail "skip-links FR"
 grep -q 'Skip to content' "$site/index.html" || fail "skip-links EN"
 
+# Audit 2026-11-28 (points 1 à 3) :
+test -f "$site/game-statistics/Chkoba/index.html" || fail "permalink Chkoba absent ou virgule encore là"
+test -s "$site/sitemap.xml" || fail "sitemap.xml absent"
+! grep -q 'game,/statistics' "$site/sitemap.xml" || fail "ancienne URL Chkoba dans le sitemap"
+grep -q 'Machine learning, physique &amp; open source' "$site/studies/soutenance-de-these/index.html" || fail "masthead EN sur le post FR"
+grep -q 'aria-label="Partager sur' "$site/studies/soutenance-de-these/index.html" || fail "aria-labels de partage non traduits"
+
+# Review 2026-11-28 : redirect permanent depuis l'ancienne URL (virgule) :
+test -f "$site/game,/statistics/Chkoba/index.html" || fail "redirect ancienne URL Chkoba absent"
+grep -q 'http-equiv="refresh" content="0; url=/game-statistics/Chkoba/"' "$site/game,/statistics/Chkoba/index.html" || fail "redirect Chkoba cassé"
+grep -q 'rel="canonical" href="[^"]*game-statistics/Chkoba/"' "$site/game,/statistics/Chkoba/index.html" || fail "canonical du redirect absent"
+
 # Regressions du fix pass (revue finale) :
 test "$(grep -bo '</nav>' "$site/index.html" | tail -1 | cut -d: -f1)" -lt "$(grep -bo 'theme-toggle' "$site/index.html" | head -1 | cut -d: -f1)" || fail "toggle dans le nav greedy (clipping mobile)"
 grep -q ':root\[data-theme=dark\] a:not(.btn)' "$site/assets/css/main.css" || fail "liens sombres non scoping aux non-boutons"

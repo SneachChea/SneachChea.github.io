@@ -47,7 +47,9 @@ description: "Shaheen Acheche is an engineer and physicist, and the lead of the 
     semimetals. I wrote about my defense, in French, in
     <a href="{{ '/studies/soutenance-de-these/' | relative_url }}">this post</a>.
   </p>
-  I previously graduated from École polytechnique (l’X), where I received a broader education.
+  <p>
+    I previously graduated from École polytechnique (l’X), where I received a broader education.
+  </p>
   <h2>Elsewhere</h2>
   <ul class="about-links">
     <li>

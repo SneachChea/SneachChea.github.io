@@ -1,4 +1,4 @@
-{% assign lang = page.lang | default: 'en' %}
+{% assign lang = page.lang | default: page.locale | default: 'en' %}
 {% assign t = site.data.i18n[lang] %}
 {% assign locale = page.lang | default: page.locale | default: site.locale %}
 {% capture logo_path %}{{ site.logo }}{% endcapture %}

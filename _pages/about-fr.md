@@ -51,7 +51,9 @@ description: "Shaheen Acheche est ingénieur et physicien, et dirige l'équipe Q
     en français, dans
     <a href="{{ '/studies/soutenance-de-these/' | relative_url }}">ce billet</a>.
   </p>
-  J'ai auparavant été diplômé de l'École polytechnique (l'X), où j'ai reçu une formation plus large.
+  <p>
+    J'ai auparavant été diplômé de l'École polytechnique (l'X), où j'ai reçu une formation plus large.
+  </p>
   <h2>Ailleurs</h2>
   <ul class="about-links">
     <li>
