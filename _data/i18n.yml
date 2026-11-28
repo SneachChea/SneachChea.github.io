@@ -11,6 +11,10 @@ en:
   read_the_blog: "Read the blog"
   more_about_me: "More about me"
   subscribe_rss: "Subscribe via RSS"
+  skip_links_label: "Skip links"
+  skip_primary_nav: "Skip to primary navigation"
+  skip_content: "Skip to content"
+  skip_footer: "Skip to footer"
 fr:
   subtitle: "Machine learning, physique & open source"
   theme_toggle: "Basculer le thème sombre"
@@ -24,6 +28,10 @@ fr:
   read_the_blog: "Lire le blog"
   more_about_me: "En savoir plus"
   subscribe_rss: "S'abonner via RSS"
+  skip_links_label: "Liens d'évitement"
+  skip_primary_nav: "Aller à la navigation principale"
+  skip_content: "Aller au contenu"
+  skip_footer: "Aller au pied de page"
   months:  # clés entières : lookup Liquid via `plus: 0`
     1: "janvier"
     2: "février"
