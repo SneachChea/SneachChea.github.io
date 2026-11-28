@@ -31,22 +31,6 @@
             </li>
           {%- endfor -%}
         </ul>
-        {% if page.alt %}
-        <ul class="lang-switch">
-          {% if page.lang == 'fr' %}
-            <li><a href="{{ page.alt | relative_url }}" aria-label="English">EN</a></li>
-            <li aria-current="true">FR</li>
-          {% else %}
-            <li aria-current="true">EN</li>
-            <li><a href="{{ page.alt | relative_url }}" aria-label="Français">FR</a></li>
-          {% endif %}
-        </ul>
-        {% endif %}
-        <button class="theme-toggle" type="button" aria-pressed="false"
-                aria-label="{{ t.theme_toggle | default: 'Toggle dark mode' }}">
-          <i class="fas fa-moon" aria-hidden="true"></i>
-          <i class="fas fa-sun" aria-hidden="true"></i>
-        </button>
         {% if site.search == true %}
         <button class="search__toggle" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>
@@ -59,6 +43,23 @@
         </button>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      {% comment %} Outside greedy-nav: its JS measures the nav's own width budget, extra controls inside it clipped nav links on narrow screens without overflow. {% endcomment %}
+      {% if page.alt %}
+      <ul class="lang-switch">
+        {% if page.lang == 'fr' %}
+          <li><a href="{{ page.alt | relative_url }}" aria-label="English">EN</a></li>
+          <li aria-current="true">FR</li>
+        {% else %}
+          <li aria-current="true">EN</li>
+          <li><a href="{{ page.alt | relative_url }}" aria-label="Français">FR</a></li>
+        {% endif %}
+      </ul>
+      {% endif %}
+      <button class="theme-toggle" type="button" aria-pressed="false"
+              aria-label="{{ t.theme_toggle | default: 'Toggle dark mode' }}">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </div>

@@ -30,4 +30,11 @@ grep -q 'Page introuvable' "$site/404.html" || fail "404 bilingue"
 grep -q 'Aller au contenu' "$site/fr/index.html" || fail "skip-links FR"
 grep -q 'Skip to content' "$site/index.html" || fail "skip-links EN"
 
+# Regressions du fix pass (revue finale) :
+test "$(grep -bo '</nav>' "$site/index.html" | tail -1 | cut -d: -f1)" -lt "$(grep -bo 'theme-toggle' "$site/index.html" | head -1 | cut -d: -f1)" || fail "toggle dans le nav greedy (clipping mobile)"
+grep -q ':root\[data-theme=dark\] a:not(.btn)' "$site/assets/css/main.css" || fail "liens sombres non scoping aux non-boutons"
+grep -q ':root\[data-theme=dark\] \.page__content \.btn--primary{color:#1b1f26' "$site/assets/css/main.css" || fail "btn--primary sombre sans texte contrasté"
+grep -q ':root\[data-theme=dark\] \.author__urls' "$site/assets/css/main.css" || fail "dropdown auteur pas sombre"
+grep -q ':root\[data-theme=dark\] \.pagination--pager' "$site/assets/css/main.css" || fail "pager pas sombre"
+
 echo "OK: theme sombre + i18n FR vérifiés."
